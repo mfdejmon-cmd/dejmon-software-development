@@ -328,5 +328,19 @@ lightbox.onclick=e=>{
 
 language("cs");
 </script>
+
+<script>
+if (location.protocol === "https:" &&
+    location.hostname === "mfdejmon-cmd.github.io" &&
+    navigator.doNotTrack !== "1" &&
+    navigator.globalPrivacyControl !== true) {
+    const gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter",
+        "https://dejmon-software-development.goatcounter.com/count");
+    document.head.appendChild(gc);
+}
+</script>
 </body>
 </html>
