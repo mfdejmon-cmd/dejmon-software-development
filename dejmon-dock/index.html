@@ -202,17 +202,36 @@ footer{text-align:center;border-top:1px solid #30415b;padding:30px;color:#a7b6cb
 <div class="eyebrow">LINUX AMD64</div>
 <h3 data-t="installer"></h3>
 <p>DEB · 1.0.0</p>
-<a class="btn" download href="downloads/dejmon-dock_1.0.0_amd64.deb" data-t="get"></a>
+<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.0/dejmon-dock_1.0.0_amd64.deb" data-t="get"></a>
 </div>
 <div class="card">
 <div class="eyebrow">OPEN SOURCE</div>
 <h3 data-t="source"></h3>
 <p>ZIP · 1.0.0</p>
-<a class="btn" download href="downloads/Dejmon-Dock-1.0.0-zdrojove-kody.zip" data-t="get"></a>
+<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.0/Dejmon-Dock-1.0.0-zdrojove-kody.zip" data-t="get"></a>
 </div>
 </div>
 <p><a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
 <div class="notice" data-t="compat"></div>
+
+<section style="margin:24px auto;text-align:center">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
+
+<div style="min-width:150px;padding:18px;border:1px solid #b89a56;border-radius:12px">
+<span data-stat-cs="Návštěvy webu" data-stat-en="Site visits" data-stat-de="Website-Besuche">Návštěvy webu</span>
+<strong id="stat-visits" style="display:block;font-size:30px;color:#d4af37" aria-live="polite">—</strong>
+</div>
+
+<div style="min-width:150px;padding:18px;border:1px solid #b89a56;border-radius:12px">
+<span data-stat-cs="Stažení DEB" data-stat-en="DEB downloads" data-stat-de="DEB-Downloads">Stažení DEB</span>
+<strong id="stat-deb" style="display:block;font-size:30px;color:#d4af37" aria-live="polite">—</strong>
+</div>
+
+<div style="min-width:150px;padding:18px;border:1px solid #b89a56;border-radius:12px">
+<span data-stat-cs="Stažení ZIP" data-stat-en="ZIP downloads" data-stat-de="ZIP-Downloads">Stažení ZIP</span>
+<strong id="stat-zip" style="display:block;font-size:30px;color:#d4af37" aria-live="polite">—</strong>
+</div>
+</div></section>
 </section>
 
 <section>
@@ -341,6 +360,52 @@ if (location.protocol === "https:" &&
         "https://dejmon-software-development.goatcounter.com/count");
     document.head.appendChild(gc);
 }
+</script>
+
+<script>
+(() => {
+    const labels = () => {
+        const lang = document.documentElement.lang;
+        document.querySelectorAll("[data-stat-cs]").forEach(el => {
+            el.textContent = el.getAttribute("data-stat-" + lang)
+                || el.getAttribute("data-stat-cs");
+        });
+    };
+    new MutationObserver(labels).observe(
+        document.documentElement,
+        {attributes:true,attributeFilter:["lang"]}
+    );
+    labels();
+
+    async function update() {
+        const base = "https://dejmon-software-development.goatcounter.com";
+        try {
+            const r = await fetch(base + "/counter/" +
+                encodeURIComponent(location.pathname) + ".json");
+            const d = await r.json();
+            if ((r.ok || (r.status === 404 && d.count === "0")) &&
+                typeof d.count === "string" && /^[0-9., ]+$/.test(d.count))
+                document.getElementById("stat-visits").textContent = d.count;
+        } catch(e) {}
+        if (document.getElementById("stat-deb")) {
+            try {
+                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.0");
+                if (!r.ok) return;
+                const d = await r.json();
+                for (const [id,name] of [
+                    ["deb","dejmon-dock_1.0.0_amd64.deb"],
+                    ["zip","Dejmon-Dock-1.0.0-zdrojove-kody.zip"]
+                ]) {
+                    const a = d.assets.find(x => x.name === name);
+                    if (a && Number.isSafeInteger(a.download_count))
+                        document.getElementById("stat-"+id).textContent = a.download_count;
+                }
+            } catch(e) {}
+        }
+    }
+    if (location.protocol === "https:" &&
+        location.hostname === "mfdejmon-cmd.github.io") update();
+})();
 </script>
 </body>
 </html>
