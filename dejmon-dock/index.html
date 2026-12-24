@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dejmon Dock 1.0.0</title>
+<link rel="icon" href="images/dejmon-dock-8.png">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0b1220;color:#e5eaf2;font:16px/1.65 system-ui,sans-serif}
+a{color:#d6b66e;text-decoration:none}
+a:hover{color:#fff0b0}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:18px 6%;border-bottom:1px solid #30415b}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:2px}
+.brand img{width:52px}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+button{background:#142034;color:#d6b66e;border:1px solid #465773;padding:8px 12px;border-radius:6px;cursor:pointer}
+button.active{background:#d6b66e;color:#0b1220}
+.hero{background:radial-gradient(ellipse at top,#234568,#0b1220 75%);padding:55px 6%;display:flex;align-items:center;justify-content:center;gap:65px;flex-wrap:wrap}
+.hero img{width:220px;max-width:65vw;filter:drop-shadow(0 15px 25px #0008)}
+.hero-text{max-width:650px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:15px 0}
+h2{font-size:30px;margin:0 0 24px}
+h3{margin:8px 0}
+.gold{color:#d6b66e}
+.muted{color:#a7b6cb}
+.eyebrow{letter-spacing:3px;color:#d6b66e;font-size:13px}
+.btn{display:inline-block;background:#d6b66e;color:#101827;padding:13px 22px;border-radius:7px;font-weight:700;margin:8px 8px 8px 0}
+.btn:hover{background:#f1d591;color:#101827}
+.secondary{background:#182941;color:#d6b66e;border:1px solid #465773}
+main{max-width:1250px;margin:auto;padding:20px 25px 60px}
+section{padding:35px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#192a42,#142034);border:1px solid #30415b;border-radius:14px;padding:24px}
+.symbol{font-size:30px;color:#d6b66e}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:15px}
+.icons img{width:100%;max-width:120px;display:block;margin:auto;transition:transform .2s}
+.icons img:hover{transform:scale(1.12)}
+.notice{border-left:3px solid #d6b66e;background:#142034;padding:20px;border-radius:6px;margin-top:20px}
+code{display:block;background:#080e18;border:1px solid #30415b;padding:16px;border-radius:8px;overflow:auto;color:#c5d9f0}
+footer{text-align:center;border-top:1px solid #30415b;padding:30px;color:#a7b6cb}
+@media(max-width:650px){header,nav{justify-content:center}.hero{text-align:center;gap:20px}.hero img{width:150px}}
+
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:20px;
+}
+.shot{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:14px;
+ width:100%;
+ padding:16px;
+ background:#142034;
+ border:1px solid #806c45;
+ border-radius:12px;
+ font-size:16px;
+ transition:transform .2s,border-color .2s;
+}
+.shot:hover{
+ transform:translateY(-4px);
+ border-color:#f1d591;
+}
+.shot img{
+ width:100%;
+ height:270px;
+ object-fit:contain;
+}
+.certificate{
+ max-width:900px;
+ margin:auto;
+}
+.certificate img{
+ height:auto;
+}
+#lightbox{
+ max-width:96vw;
+ max-height:96vh;
+ background:#0b1220;
+ border:1px solid #d6b66e;
+ border-radius:12px;
+ padding:15px;
+}
+#lightbox::backdrop{
+ background:#000d;
+}
+#lightbox img{
+ display:block;
+ max-width:88vw;
+ max-height:82vh;
+ object-fit:contain;
+ margin-top:12px;
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html">
+<img src="../images/dejmon-logo.svg" alt="">
+<span>DEJMON SOFTWARE DEVELOPMENT</span>
+</a>
+<nav>
+<a href="../index.html" data-t="home"></a>
+<a href="#features" data-t="features"></a>
+<a href="#gallery" data-t="gallery"></a>
+<a href="#downloads" data-t="downloads"></a>
+<a href="#docs" data-t="docs"></a>
+<div>
+<button data-lang="cs">CZ</button>
+<button data-lang="en">EN</button>
+<button data-lang="de">DE</button>
+</div>
+</nav>
+</header>
+
+<div class="hero">
+<img src="images/dejmon-dock-8.png" alt="Dejmon Dock">
+<div class="hero-text">
+<div class="eyebrow">LINUX · X11 · OPEN SOURCE</div>
+<h1>Dejmon Dock</h1>
+<div class="gold">VERSION 1.0.0 — 24.12.2026</div>
+<p data-t="intro"></p>
+<a class="btn" href="#downloads" data-t="get"></a>
+<a class="btn secondary" href="#features" data-t="discover"></a>
+</div>
+</div>
+
+<main>
+<section id="features">
+<h2 data-t="features"></h2>
+<div class="grid">
+<div class="card"><div class="symbol">▦</div><h3 data-t="f1"></h3><p data-t="d1"></p></div>
+<div class="card"><div class="symbol">◈</div><h3 data-t="f2"></h3><p data-t="d2"></p></div>
+<div class="card"><div class="symbol">⚙</div><h3 data-t="f3"></h3><p data-t="d3"></p></div>
+<div class="card"><div class="symbol">◐</div><h3 data-t="f4"></h3><p data-t="d4"></p></div>
+<div class="card"><div class="symbol">⇄</div><h3 data-t="f5"></h3><p data-t="d5"></p></div>
+<div class="card"><div class="symbol">◎</div><h3 data-t="f6"></h3><p data-t="d6"></p></div>
+</div>
+</section>
+
+<section>
+<h2 data-t="appearance"></h2>
+<p class="muted" data-t="icons"></p>
+<div class="icons" id="icons"></div>
+</section>
+
+
+<section id="gallery">
+<h2 data-t="gallery"></h2>
+<p class="muted" data-t="gallerynote"></p>
+<div class="gallery-grid">
+
+    <button class="shot" data-image="images/screenshots/dock.webp">
+      <img src="images/screenshots/dock.webp" alt="Dejmon Dock" loading="lazy">
+      <span data-t="shot_dock"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/obecne.webp">
+      <img src="images/screenshots/obecne.webp" alt="Obecné nastavení" loading="lazy">
+      <span data-t="shot_obecne"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/vzhled.webp">
+      <img src="images/screenshots/vzhled.webp" alt="Vzhled" loading="lazy">
+      <span data-t="shot_vzhled"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/chovani.webp">
+      <img src="images/screenshots/chovani.webp" alt="Chování" loading="lazy">
+      <span data-t="shot_chovani"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/doplnky.webp">
+      <img src="images/screenshots/doplnky.webp" alt="Doplňky" loading="lazy">
+      <span data-t="shot_doplnky"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/sprava-doplnku.webp">
+      <img src="images/screenshots/sprava-doplnku.webp" alt="Správa doplňků" loading="lazy">
+      <span data-t="shot_sprava-doplnku"></span>
+    </button>
+    <button class="shot" data-image="images/screenshots/pridat-aplikaci.webp">
+      <img src="images/screenshots/pridat-aplikaci.webp" alt="Přidávání aplikací" loading="lazy">
+      <span data-t="shot_pridat-aplikaci"></span>
+    </button>
+</div>
+</section>
+<section id="development">
+<h2 data-t="certificate"></h2>
+<p class="muted" data-t="certnote"></p>
+<button class="shot certificate" data-image="images/screenshots/certifikat.webp">
+<img src="images/screenshots/certifikat.webp" alt="Certifikát vývoje" loading="lazy">
+</button>
+</section>
+<dialog id="lightbox">
+<button id="close-lightbox" data-t="closegallery"></button>
+<img id="large-image" alt="">
+</dialog>
+<section id="downloads">
+<h2 data-t="downloads"></h2>
+<div class="grid">
+<div class="card">
+<div class="eyebrow">LINUX AMD64</div>
+<h3 data-t="installer"></h3>
+<p>DEB · 1.0.0</p>
+<a class="btn" download href="downloads/dejmon-dock_1.0.0_amd64.deb" data-t="get"></a>
+</div>
+<div class="card">
+<div class="eyebrow">OPEN SOURCE</div>
+<h3 data-t="source"></h3>
+<p>ZIP · 1.0.0</p>
+<a class="btn" download href="downloads/Dejmon-Dock-1.0.0-zdrojove-kody.zip" data-t="get"></a>
+</div>
+</div>
+<p><a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+<div class="notice" data-t="compat"></div>
+</section>
+
+<section>
+<h2 data-t="install"></h2>
+<code>sudo apt install ./dejmon-dock_1.0.0_amd64.deb</code>
+<p class="muted" data-t="installnote"></p>
+</section>
+
+<section id="docs">
+<h2 data-t="docs"></h2>
+<div class="grid">
+<div class="card">
+<h3>Čeština</h3>
+<p><a href="dokumentace/README.cs.md">O aplikaci</a></p>
+<p><a href="dokumentace/INSTALACE.md">Instalace</a></p>
+<p><a href="dokumentace/PRIRUCKA.md">Uživatelská příručka</a></p>
+</div>
+<div class="card">
+<h3>English</h3>
+<p><a href="dokumentace/README.md">README</a></p>
+<p><a href="dokumentace/USER-GUIDE.md">User guide</a></p>
+<p><a href="dokumentace/BUILD.md">Build instructions</a></p>
+</div>
+<div class="card">
+<h3 data-t="technical"></h3>
+<p><a href="dokumentace/CHANGELOG.md">Changelog</a></p>
+<p><a href="dokumentace/AUTHORS.md">Authors</a></p>
+<p><a href="dokumentace/COPYING">GPL-3.0</a></p>
+<p><a href="dokumentace/COPYING.LGPL2.1">LGPL-2.1</a></p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 data-t="developer"></h2>
+<div class="card">
+<h3>Miroslav Fotyi – Dejmon</h3>
+<p class="gold">Dejmon Software Development</p>
+<p data-t="credit"></p>
+<a href="https://github.com/zquestz/plank-reloaded">Plank Reloaded — GitHub</a>
+</div>
+</section>
+</main>
+
+<footer>
+© 2026 Miroslav Fotyi – Dejmon Software Development
+</footer>
+
+<script>
+const t={
+home:["Úvod","Home","Startseite"],
+features:["Funkce aplikace","Features","Funktionen"],
+downloads:["Ke stažení","Downloads","Downloads"],
+docs:["Dokumentace","Documentation","Dokumentation"],
+intro:["Přizpůsobitelná aplikační lišta pro Linux. Vaše aplikace, skupiny a doplňky na jednom místě.","A customizable application dock for Linux. Your applications, groups and docklets in one place.","Anpassbares Anwendungsdock für Linux. Anwendungen, Gruppen und Docklets an einem Ort."],
+get:["Stáhnout","Download","Herunterladen"],
+discover:["Prozkoumat funkce","Explore features","Funktionen entdecken"],
+f1:["Skupiny aplikací","Application groups","Anwendungsgruppen"],
+d1:["Seskupování aplikací, přetahování a rozdělování skupin.","Group applications, drag and drop, and split groups.","Anwendungen gruppieren, verschieben und Gruppen auflösen."],
+f2:["Správa doplňků","Docklet manager","Docklet-Verwaltung"],
+d2:["Hodiny, baterie, procesor, koš a další doplňky.","Clock, battery, CPU monitor, trash and more.","Uhr, Akku, CPU-Monitor, Papierkorb und mehr."],
+f3:["Přizpůsobení","Customization","Anpassung"],
+d3:["Nastavení velikosti, motivu, polohy a chování lišty.","Adjust size, theme, position and dock behavior.","Größe, Design, Position und Verhalten einstellen."],
+f4:["Automatické skrývání","Automatic hiding","Automatisches Ausblenden"],
+d4:["Trvalé zobrazení, automatické a inteligentní skrývání.","Permanent visibility, automatic and intelligent hiding.","Dauerhafte Anzeige, automatisches und intelligentes Ausblenden."],
+f5:["Zálohování a obnova","Backup and restore","Sicherung und Wiederherstellung"],
+d5:["Uložení nastavení, obnova a návrat k výchozím hodnotám.","Save settings, restore backups and reset defaults.","Einstellungen sichern, wiederherstellen und zurücksetzen."],
+f6:["Vícejazyčné prostředí","Multilingual interface","Mehrsprachige Oberfläche"],
+d6:["Volba jazyka přímo v nastavení aplikace.","Select the language in application settings.","Sprache direkt in den Einstellungen auswählen."],
+appearance:["Vzhled podle vás","Your own style","Ihr eigener Stil"],
+icons:["Osm originálních ikon Dejmon Docku, které lze měnit přímo v aplikaci.","Eight original Dejmon Dock icons, selectable within the application.","Acht originale Dejmon-Dock-Symbole, direkt in der Anwendung auswählbar."],
+installer:["Instalační balíček","Installation package","Installationspaket"],
+source:["Zdrojové kódy","Source code","Quellcode"],
+compat:["Testováno na Zorin OS 18.2, AMD64, X11. Ostatní distribuce zatím neověřeny. Wayland není podporován.","Tested on Zorin OS 18.2, AMD64, X11. Other distributions are not yet verified. Wayland is unsupported.","Getestet unter Zorin OS 18.2, AMD64, X11. Andere Distributionen sind noch nicht geprüft. Wayland wird nicht unterstützt."],
+install:["Instalace","Installation","Installation"],
+installnote:["Příkaz spusťte v adresáři se staženým balíčkem.","Run this command in the directory containing the downloaded package.","Führen Sie den Befehl im Verzeichnis des heruntergeladenen Pakets aus."],
+technical:["Technické informace","Technical information","Technische Informationen"],
+developer:["O vývojáři","About the developer","Über den Entwickler"],
+credit:["Dejmon Dock vychází z projektu Plank Reloaded. Původní autoři a licence jsou zachováni.","Dejmon Dock is based on Plank Reloaded. Original authors and licenses are preserved.","Dejmon Dock basiert auf Plank Reloaded. Ursprüngliche Autoren und Lizenzen bleiben erhalten."]
+};
+function language(lang){
+const i=["cs","en","de"].indexOf(lang);
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(e=>{
+e.textContent=t[e.dataset.t][i];
+});
+document.querySelectorAll("[data-lang]").forEach(b=>{
+b.classList.toggle("active",b.dataset.lang===lang);
+});
+}
+document.querySelectorAll("[data-lang]").forEach(b=>{
+b.onclick=()=>language(b.dataset.lang);
+});
+for(let i=1;i<=8;i++){
+const img=document.createElement("img");
+img.src="images/dejmon-dock-"+i+".png";
+img.alt="Dejmon Dock "+i;
+document.getElementById("icons").appendChild(img);
+}
+Object.assign(t,{"gallery": ["Galerie aplikace", "Screenshots", "Screenshots"], "gallerynote": ["Kliknutím zvětšíte snímek.", "Click to enlarge.", "Zum Vergrößern anklicken."], "certificate": ["Příběh vývoje", "Development story", "Entwicklungsgeschichte"], "certnote": ["Pamětní certifikát vývoje Dejmon Docku 1.0.0.", "Commemorative development certificate for Dejmon Dock 1.0.0.", "Erinnerungszertifikat zur Entwicklung von Dejmon Dock 1.0.0."], "closegallery": ["Zavřít", "Close", "Schließen"], "shot_dock": ["Dejmon Dock", "Dejmon Dock", "Dejmon Dock"], "shot_obecne": ["Obecné nastavení", "General settings", "Allgemeine Einstellungen"], "shot_vzhled": ["Vzhled", "Appearance", "Erscheinungsbild"], "shot_chovani": ["Chování", "Behavior", "Verhalten"], "shot_doplnky": ["Doplňky", "Docklets", "Docklets"], "shot_sprava-doplnku": ["Správa doplňků", "Docklet manager", "Docklet-Verwaltung"], "shot_pridat-aplikaci": ["Přidávání aplikací", "Add applications", "Anwendungen hinzufügen"]});
+
+const lightbox = document.getElementById("lightbox");
+document.querySelectorAll("[data-image]").forEach(b=>{
+ b.onclick=()=>{
+  document.getElementById("large-image").src=b.dataset.image;
+  lightbox.showModal();
+ };
+});
+document.getElementById("close-lightbox").onclick=()=>lightbox.close();
+lightbox.onclick=e=>{
+ if(e.target===lightbox) lightbox.close();
+};
+
+language("cs");
+</script>
+</body>
+</html>

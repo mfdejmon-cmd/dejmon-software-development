@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dejmon Software Development</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #142034;
+  --gold: #d6b66e;
+  --text: #e5eaf2;
+  --muted: #a7b6cb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 6%;
+  border-bottom: 1px solid #29364a;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo {
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 12px;
+  padding: 8px 17px;
+  font-size: 32px;
+  font-weight: 800;
+}
+.brand strong {
+  font-size: 23px;
+  letter-spacing: 4px;
+}
+.brand small {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+a:hover { color: white; }
+button {
+  background: #203047;
+  color: white;
+  border: 1px solid #40516b;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(
+    ellipse at top, #203b5e, #0b1220 75%
+  );
+}
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.12;
+  margin: 24px 0;
+}
+p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  font-size: 19px;
+}
+.cta {
+  display: inline-block;
+  background: var(--gold);
+  color: #101827;
+  font-weight: 700;
+  padding: 14px 26px;
+  border-radius: 7px;
+}
+.cta:hover {
+  background: #f0d99e;
+  color: #101827;
+}
+.tags {
+  margin-top: 22px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 25px 70px;
+}
+h2 { font-size: 30px; }
+.projects {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+.project {
+  padding: 30px;
+  background: linear-gradient(
+    145deg, #192a42, #142034
+  );
+  border: 1px solid #30415b;
+  border-radius: 14px;
+  transition: transform .2s, border-color .2s;
+}
+.project:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.app-icon {
+  display: inline-block;
+  background: #203d60;
+  color: var(--gold);
+  border: 1px solid #466184;
+  border-radius: 14px;
+  padding: 22px;
+  font-size: 25px;
+  font-weight: 800;
+}
+.version {
+  color: var(--muted);
+  font-size: 13px;
+}
+.project h3 { font-size: 23px; }
+.project-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+.about {
+  margin-top: 65px;
+  padding: 30px;
+  background: var(--panel);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+}
+.about strong { color: var(--gold); }
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+  border-top: 1px solid #29364a;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .hero { padding: 30px 20px; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+.app-image {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.brand-logo {
+  width: 65px;
+  height: 65px;
+}
+.language-buttons {
+  display: flex;
+  gap: 5px;
+}
+.language-buttons button.active {
+  background: #d6b66e;
+  color: #101827;
+}
+</style>
+<link rel="icon" href="images/dejmon-logo.svg" type="image/svg+xml">\n</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="brand-logo" src="images/dejmon-logo.svg" alt="Dejmon">
+    <div>
+      <strong>DEJMON</strong>
+      <small>SOFTWARE DEVELOPMENT</small>
+    </div>
+  </div>
+  <nav>
+    <a href="#home" data-en="Home" data-de="Startseite">Úvod</a>
+    <a href="#apps" data-en="Applications" data-de="Anwendungen">Aplikace</a>
+    <a href="#about" data-en="About" data-de="Über uns">O nás</a>
+    
+<div class="language-buttons">
+<button data-lang="cs" class="active">CZ</button>
+<button data-lang="en">EN</button>
+<button data-lang="de">DE</button>
+</div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="eyebrow">INDEPENDENT LINUX SOFTWARE</div>
+  <h1>Dejmon Software<br>Development</h1>
+  <p data-en="Independent software for Linux. Developed with passion, designed for everyday use." data-de="Unabhängige Software für Linux. Mit Leidenschaft entwickelt, für den Alltag gemacht.">
+    Nezávislý software pro Linux.
+    Vyvíjený s nadšením pro každodenní používání.
+  </p>
+  <a class="cta" href="#apps"
+     data-en="Explore applications" data-de="Anwendungen entdecken">
+    Prozkoumat aplikace
+  </a>
+  <div class="tags">
+    ◆ Linux &nbsp; ◆ Open Source &nbsp; ◆ Czech Development
+  </div>
+</section>
+
+<main>
+<section id="apps">
+  <h2 data-en="Our applications" data-de="Unsere Anwendungen">Naše aplikace</h2>
+  <p data-en="Dejmon software projects in one place." data-de="Alle Dejmon-Softwareprojekte an einem Ort.">
+    Softwarové projekty Dejmon na jednom místě.
+  </p>
+
+  <div class="projects">
+
+    <article class="project">
+      <div class="project-top">
+        <img class="app-image" src="images/dcc-icon.webp" alt="DCC">
+        <span class="version">1.0.6</span>
+      </div>
+      <h3>Dejmon Control Center</h3>
+      <p data-en="Hardware monitoring, system diagnostics, temperatures, fans, battery and SMART information for Linux." data-de="Hardwareüberwachung, Systemdiagnose, Temperaturen, Lüfter, Akku und SMART-Informationen für Linux.">
+        Sledování hardwaru, diagnostika systému,
+        teploty, ventilátory, baterie a informace
+        SMART pro Linux.
+      </p>
+      <a class="project-link"
+         href="https://mfdejmon-cmd.github.io/dejmon-control-center/"
+         data-en="Visit project website →" data-de="Zur Projektwebseite →">
+        Přejít na stránky projektu →
+      </a>
+    </article>
+
+    <article class="project">
+      <div class="project-top">
+        <img class="app-image" src="images/dock-icon.png" alt="Dejmon Dock">
+        <span class="version">1.0.0</span>
+      </div>
+      <h3>Dejmon Dock</h3>
+      <p data-en="Customizable application dock for Linux X11, with application groups, docklets, themes and backup options. Based on Plank Reloaded." data-de="Anpassbares Anwendungsdock für Linux X11 mit Anwendungsgruppen, Docklets, Designs und Sicherungsfunktionen. Basierend auf Plank Reloaded.">
+        Přizpůsobitelná aplikační lišta pro Linux X11,
+        se skupinami aplikací, doplňky, motivy
+        a možností zálohování.
+        Založeno na Plank Reloaded.
+      </p>
+      <a class="project-link" href="dejmon-dock/index.html" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 data-en="About the developer" data-de="Über den Entwickler">O vývojáři</h2>
+  <strong>Miroslav Fotyi – Dejmon</strong>
+  <p data-en="Independent development of native Linux applications." data-de="Unabhängige Entwicklung nativer Linux-Anwendungen.">
+    Nezávislý vývoj nativních aplikací pro Linux.
+  </p>
+  <a href="https://github.com/mfdejmon-cmd">
+    GitHub
+  </a>
+</section>
+</main>
+
+<footer>
+  © 2026 Miroslav Fotyi – Dejmon Software Development
+</footer>
+
+
+<script>
+const elements = document.querySelectorAll('[data-en]');
+elements.forEach(el => {
+  el.dataset.cs = el.textContent.trim();
+});
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  elements.forEach(el => {
+    el.textContent = el.dataset[lang] || el.dataset.cs;
+  });
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+document.querySelectorAll('[data-lang]').forEach(btn => {
+  btn.onclick = () => setLanguage(btn.dataset.lang);
+});
+</script>
+
+</body>
+</html>

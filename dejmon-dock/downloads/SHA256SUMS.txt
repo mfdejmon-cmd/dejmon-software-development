@@ -1,0 +1,2 @@
+adb64f8ad087228c86c6df5da0735efc2e39f326b478c3ac990e3a9dad619e75  dejmon-dock_1.0.0_amd64.deb
+4a7507d7cba2701490b15b67fbf139e804e175e9c4f9bf2db5b96b4e89d9147f  Dejmon-Dock-1.0.0-zdrojove-kody.zip
