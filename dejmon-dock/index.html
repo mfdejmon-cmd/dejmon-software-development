@@ -353,6 +353,8 @@ if (location.protocol === "https:" &&
     location.hostname === "mfdejmon-cmd.github.io" &&
     navigator.doNotTrack !== "1" &&
     navigator.globalPrivacyControl !== true) {
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.path = "/dejmon-software-development/dejmon-dock/";
     const gc = document.createElement("script");
     gc.async = true;
     gc.src = "https://gc.zgo.at/count.js";
@@ -380,8 +382,7 @@ if (location.protocol === "https:" &&
     async function update() {
         const base = "https://dejmon-software-development.goatcounter.com";
         try {
-            const r = await fetch(base + "/counter/" +
-                encodeURIComponent(location.pathname) + ".json");
+            const r = await fetch(base + "/counter/%2Fdejmon-software-development%2Fdejmon-dock%2F.json");
             const d = await r.json();
             if ((r.ok || (r.status === 404 && d.count === "0")) &&
                 typeof d.count === "string" && /^[0-9., ]+$/.test(d.count))
