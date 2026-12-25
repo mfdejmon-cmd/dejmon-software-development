@@ -375,11 +375,9 @@ if (location.protocol === "https:" &&
     async function update() {
         const base = "https://dejmon-software-development.goatcounter.com";
         try {
-            const r = await fetch(base + "/counter/TOTAL.json");
+            const r = await fetch("https://raw.githubusercontent.com/mfdejmon-cmd/dejmon-software-development/statistiky/statistiky.json", {cache: "no-store"});
             const d = await r.json();
-            if ((r.ok || (r.status === 404 && d.count === "0")) &&
-                typeof d.count === "string" && /^[0-9., ]+$/.test(d.count))
-                document.getElementById("stat-visits").textContent = d.count;
+            if (r.ok && Number.isSafeInteger(d.total) && d.total >= 0) document.getElementById("stat-visits").textContent = d.total;
         } catch(e) {}
         if (document.getElementById("stat-deb")) {
             try {
