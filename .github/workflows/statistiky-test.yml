@@ -1,0 +1,24 @@
+name: Test statistik GoatCounter
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Overeni API
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          BASE="https://dejmon-software-development.goatcounter.com"
+          for endpoint in total hits; do
+            echo "Statistiky: $endpoint"
+            curl --fail-with-body --silent --show-error \
+              -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
+              "$BASE/api/v0/stats/$endpoint"
+            echo
+          done
