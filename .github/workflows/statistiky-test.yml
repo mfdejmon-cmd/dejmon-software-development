@@ -15,10 +15,10 @@ jobs:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: |
           BASE="https://dejmon-software-development.goatcounter.com"
-          for endpoint in total hits; do
+          for endpoint in me stats/total stats/hits; do
             echo "Statistiky: $endpoint"
-            curl --fail-with-body --silent --show-error \
-              -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
-              "$BASE/api/v0/stats/$endpoint"
+            curl --fail --silent --show-error \
+              -H "Content-Type: application/json" -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
+              "$BASE/api/v0/$endpoint" | jq 'if has("hits") then {hits: [.hits[] | {path,count}], total, more} elif has("total") then {total} else {authorized: true} end'
             echo
           done
