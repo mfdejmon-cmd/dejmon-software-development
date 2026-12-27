@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T19:53:56.602097+00:00",
+  "generatedAt": "2026-12-27T20:25:14.768011+00:00",
   "total": 12,
   "dock": 2,
   "projects": {
@@ -11,7 +11,7 @@
     "dcc": {
       "scope": "Podrobná návštěvnost DCC zůstává soukromá v aplikaci",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:53:56.313478+00:00",
+        "fetchedAt": "2026-12-27T20:25:14.462392+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -33,7 +33,7 @@
       "visits": 2,
       "scope": "Původní veřejný filtr DD od 24.12.2026 UTC",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:53:56.446782+00:00",
+        "fetchedAt": "2026-12-27T20:25:14.620936+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -57,7 +57,7 @@
       "scope": "Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení",
       "trafficError": "Veřejné počítadlo FAUNA není dostupné jako JSON",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:53:56.602075+00:00",
+        "fetchedAt": "2026-12-27T20:25:14.767991+00:00",
         "tags": [
           "v0.5"
         ],
