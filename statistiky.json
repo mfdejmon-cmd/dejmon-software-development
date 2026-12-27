@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T18:25:08.665095+00:00",
+  "generatedAt": "2026-12-27T19:16:38.006372+00:00",
   "total": 12,
   "dock": 2,
   "projects": {
@@ -11,7 +11,7 @@
     "dcc": {
       "scope": "Podrobná návštěvnost DCC zůstává soukromá v aplikaci",
       "downloads": {
-        "fetchedAt": "2026-12-27T18:25:08.231434+00:00",
+        "fetchedAt": "2026-12-27T19:16:37.515630+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -24,7 +24,7 @@
           "916482150": {
             "version": "v1.0.6",
             "kind": "deb",
-            "count": 1
+            "count": 2
           }
         }
       }
@@ -33,7 +33,7 @@
       "visits": 2,
       "scope": "Původní veřejný filtr DD od 24.12.2026 UTC",
       "downloads": {
-        "fetchedAt": "2026-12-27T18:25:08.455308+00:00",
+        "fetchedAt": "2026-12-27T19:16:37.766761+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -46,7 +46,7 @@
           "951942628": {
             "version": "dejmon-dock-v1.0.1",
             "kind": "deb",
-            "count": 3
+            "count": 4
           }
         }
       }
@@ -57,7 +57,7 @@
       "scope": "Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení",
       "trafficError": "Veřejné počítadlo FAUNA není dostupné jako JSON",
       "downloads": {
-        "fetchedAt": "2026-12-27T18:25:08.665074+00:00",
+        "fetchedAt": "2026-12-27T19:16:38.006350+00:00",
         "tags": [
           "v0.5"
         ],
@@ -70,7 +70,7 @@
           "945188785": {
             "version": "v0.5",
             "kind": "deb",
-            "count": 2
+            "count": 3
           }
         }
       }
