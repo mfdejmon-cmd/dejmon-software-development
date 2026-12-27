@@ -1,0 +1,7 @@
+{
+  "dsd": {"name":"Dejmon Software Development","paths":["/dejmon-software-development/","/dejmon-software-development","/dejmon-software-development/index.html","/","/index.html","/dsd/"]},
+  "dcc": {"name":"Dejmon Control Center","publicCounter":"https://dejmon-control-center.goatcounter.com/counter/%2Fdcc-site.json","repo":"mfdejmon-cmd/dejmon-control-center","archivedDeb":12},
+  "dd": {"name":"Dejmon Dock","paths":["/dejmon-software-development/dejmon-dock/","/dejmon-software-development/dejmon-dock","/dejmon-software-development/dejmon-dock/index.html","/dd/"],"repo":"mfdejmon-cmd/dejmon-software-development","tagPrefix":"dejmon-dock-v"},
+  "fauna": {"name":"FAUNA / LOK-DET Linux","paths":["/fauna/","/Fauna/","/fauna/index.html","/Fauna/index.html"],"events":["fauna-download-deb","fauna-download-zip"],"baselineVisits":15,"baselineClicks":2,"repo":"mfdejmon-cmd/lok-det-linux"},
+  "dpc": {"name":"Dejmon Printer Control","paths":["/dpc/","/dpc.html","/dejmon-software-development/dpc.html"]}
+}

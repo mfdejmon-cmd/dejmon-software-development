@@ -206,7 +206,7 @@ footer {
 }
 
 .projects {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 .project {
@@ -225,12 +225,19 @@ footer {
   border-radius: 14px;
 }
 .project:focus-within { border-color: var(--gold); }
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .projects { grid-template-columns: 1fr; }
 }
+
+
+.dpc-icon {width:64px;height:64px;display:inline-grid;place-items:center;position:relative;background:#203d60;border:1px solid #466184;border-radius:14px;color:var(--gold);flex-shrink:0}
+.dpc-icon .printer {width:39px;height:24px;border:2px solid currentColor;border-radius:5px;position:relative;}
+.dpc-icon .printer::before {content:"";position:absolute;left:6px;right:6px;top:-11px;height:11px;border:2px solid currentColor;background:#203d60;border-radius:2px}
+.dpc-icon .printer::after {content:"";position:absolute;left:6px;right:6px;bottom:-8px;height:12px;border:2px solid currentColor;background:linear-gradient(to bottom,#203d60 43%,currentColor 45%,currentColor 56%,#203d60 58%);border-radius:1px}
+.dpc-icon img {position:absolute;width:18px;height:18px;top:3px;right:3px;opacity:.65}
 
 </style>
 <link rel="icon" href="images/dejmon-logo.svg" type="image/svg+xml">\n</head>
@@ -312,7 +319,7 @@ footer {
         a možností zálohování.
         Založeno na Plank Reloaded.
       </p>
-      <a class="project-link" href="dejmon-dock/index.html" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
+      <a class="project-link" href="https://mfdejmon-cmd.github.io/dejmon-software-development/dejmon-dock/index.html" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
     </article>
 
 
@@ -326,6 +333,16 @@ footer {
         Tvorba a tisk lokalizačních a determinačních štítků pro entomologické sbírky.
       </p>
       <a class="project-link" href="https://dejmon-software.wuaze.com/Fauna/" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
+    </article>
+
+    <article class="project">
+      <div class="project-top">
+        <span class="dpc-icon" aria-hidden="true"><span class="printer"></span><img src="images/dejmon-logo.svg" alt=""></span>
+        <span class="version" style="color:var(--gold)" data-en="In development" data-de="In Entwicklung">Ve vývoji</span>
+      </div>
+      <h3>Dejmon Printer Control (DPC)</h3>
+      <p data-en="Management, monitoring and diagnostics of laser printers on Linux." data-de="Verwaltung, Überwachung und Diagnose von Laserdruckern unter Linux.">Správa, monitorování a diagnostika laserových tiskáren v Linuxu.</p>
+      <a class="project-link" href="https://dejmon-software.wuaze.com/dpc.html" data-en="About the project →" data-de="Über das Projekt →">O projektu →</a>
     </article>
 
   </div>
@@ -382,63 +399,40 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
 </script>
 
 
-<script>
-if (location.protocol === "https:" &&
-    location.hostname === "mfdejmon-cmd.github.io" &&
-    navigator.doNotTrack !== "1" &&
-    navigator.globalPrivacyControl !== true) {
-    window.goatcounter = window.goatcounter || {};
-    window.goatcounter.path = "/dejmon-software-development/";
-    const gc = document.createElement("script");
-    gc.async = true;
-    gc.src = "https://gc.zgo.at/count.js";
-    gc.setAttribute("data-goatcounter",
-        "https://dejmon-software-development.goatcounter.com/count");
-    document.head.appendChild(gc);
-}
-</script>
 
+
+
+
+<!-- DSD-STATISTIKY-START -->
 <script>
 (() => {
-    const labels = () => {
-        const lang = document.documentElement.lang;
-        document.querySelectorAll("[data-stat-cs]").forEach(el => {
-            el.textContent = el.getAttribute("data-stat-" + lang)
-                || el.getAttribute("data-stat-cs");
-        });
-    };
-    new MutationObserver(labels).observe(
-        document.documentElement,
-        {attributes:true,attributeFilter:["lang"]}
-    );
-    labels();
-
-    async function update() {
-        const base = "https://dejmon-software-development.goatcounter.com";
-        try {
-            const r = await fetch("https://raw.githubusercontent.com/mfdejmon-cmd/dejmon-software-development/statistiky/statistiky.json", {cache: "no-store"});
-            const d = await r.json();
-            if (r.ok && Number.isSafeInteger(d.total) && d.total >= 0) document.getElementById("stat-visits").textContent = d.total;
-        } catch(e) {}
-        if (document.getElementById("stat-deb")) {
-            try {
-                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.1");
-                if (!r.ok) return;
-                const d = await r.json();
-                for (const [id,name] of [
-                    ["deb","dejmon-dock_1.0.1_amd64.deb"],
-                    ["zip","Dejmon-Dock-1.0.1-zdrojove-kody.zip"]
-                ]) {
-                    const a = d.assets.find(x => x.name === name);
-                    if (a && Number.isSafeInteger(a.download_count))
-                        document.getElementById("stat-"+id).textContent = a.download_count;
-                }
-            } catch(e) {}
-        }
-    }
-    if (location.protocol === "https:" &&
-        location.hostname === "mfdejmon-cmd.github.io") update();
+  const cfg = {"key": "dsd", "path": "/dejmon-software-development/", "hosts": ["dejmon-software.wuaze.com", "mfdejmon-cmd.github.io"], "url": "https://raw.githubusercontent.com/mfdejmon-cmd/dejmon-software-development/statistiky/statistiky.json"};
+  if(location.protocol!=="https:" || !cfg.hosts.includes(location.hostname)) return;
+  if(navigator.doNotTrack!=="1" && navigator.globalPrivacyControl!==true) {
+    const s = document.createElement("script");
+    s.async=true;s.src="https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter","https://dejmon-software-development.goatcounter.com/count");
+    s.setAttribute("data-goatcounter-settings",JSON.stringify({path:cfg.path}));
+    document.head.appendChild(s);
+  }
+  function show(node,n){if(node && Number.isSafeInteger(n) && n>=0)node.textContent=n.toLocaleString(document.documentElement.lang);}
+  async function update(){
+    try{
+      const response=await fetch(cfg.url,{cache:"no-store",credentials:"omit"});
+      if(!response.ok) return;
+      const d=await response.json(), p=d.projects?.[cfg.key];
+      if(!p) return;
+      const assets=Object.values(p.downloads?.assets||{});
+      const downloads=k=>p.downloads?assets.filter(a=>a.kind===k).reduce((n,a)=>n+a.count,0):null;
+      show(document.getElementById("stat-visits"),p.siteVisits);
+    }catch(_){}
+  }
+  update();setInterval(update,300000);
+  const labels=()=>document.querySelectorAll("[data-stat-cs]").forEach(el=>{el.textContent=el.getAttribute("data-stat-"+document.documentElement.lang)||el.getAttribute("data-stat-cs");});
+  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});labels();
 })();
 </script>
+<!-- DSD-STATISTIKY-END -->
+
 </body>
 </html>
