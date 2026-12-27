@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T19:16:38.006372+00:00",
+  "generatedAt": "2026-12-27T19:52:39.454345+00:00",
   "total": 12,
   "dock": 2,
   "projects": {
@@ -11,7 +11,7 @@
     "dcc": {
       "scope": "Podrobná návštěvnost DCC zůstává soukromá v aplikaci",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:16:37.515630+00:00",
+        "fetchedAt": "2026-12-27T19:52:38.891659+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -33,7 +33,7 @@
       "visits": 2,
       "scope": "Původní veřejný filtr DD od 24.12.2026 UTC",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:16:37.766761+00:00",
+        "fetchedAt": "2026-12-27T19:52:39.194163+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -57,7 +57,7 @@
       "scope": "Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení",
       "trafficError": "Veřejné počítadlo FAUNA není dostupné jako JSON",
       "downloads": {
-        "fetchedAt": "2026-12-27T19:16:38.006350+00:00",
+        "fetchedAt": "2026-12-27T19:52:39.454324+00:00",
         "tags": [
           "v0.5"
         ],
@@ -76,9 +76,8 @@
       }
     },
     "dpc": {
-      "visits": null,
-      "scope": "Samostatný DPC; zatím není ověřeno měření",
-      "trafficError": "Cesta DPC dosud nebyla mezi ověřenými záznamy"
+      "visits": 0,
+      "scope": "GoatCounter DPC – /dpc.html od 24.12.2026 UTC"
     }
   }
 }
