@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T21:11:44.496189+00:00",
+  "generatedAt": "2026-12-27T21:17:42.661461+00:00",
   "total": 12,
   "dock": 2,
   "projects": {
@@ -16,7 +16,7 @@
       "visits": 36,
       "scope": "Vlastní veřejné počítadlo DCC; detail zůstává soukromý",
       "downloads": {
-        "fetchedAt": "2026-12-27T21:11:43.937957+00:00",
+        "fetchedAt": "2026-12-27T21:17:42.204670+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -41,7 +41,7 @@
       "observed": true,
       "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC",
       "downloads": {
-        "fetchedAt": "2026-12-27T21:11:44.198908+00:00",
+        "fetchedAt": "2026-12-27T21:17:42.454950+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -67,7 +67,7 @@
       "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC; historický základ FAUNA 15 návštěv a 2 kliknutí",
       "clicks": 2,
       "downloads": {
-        "fetchedAt": "2026-12-27T21:11:44.496157+00:00",
+        "fetchedAt": "2026-12-27T21:17:42.661433+00:00",
         "tags": [
           "v0.5"
         ],
