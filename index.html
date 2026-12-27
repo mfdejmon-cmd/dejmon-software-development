@@ -303,7 +303,7 @@ footer {
     <article class="project">
       <div class="project-top">
         <img class="app-image" src="images/dock-icon.png" alt="Dejmon Dock">
-        <span class="version">1.0.0</span>
+        <span class="version">1.0.1</span>
       </div>
       <h3>Dejmon Dock</h3>
       <p data-en="Customizable application dock for Linux X11, with application groups, docklets, themes and backup options. Based on Plank Reloaded." data-de="Anpassbares Anwendungsdock für Linux X11 mit Anwendungsgruppen, Docklets, Designs und Sicherungsfunktionen. Basierend auf Plank Reloaded.">
@@ -422,12 +422,12 @@ if (location.protocol === "https:" &&
         } catch(e) {}
         if (document.getElementById("stat-deb")) {
             try {
-                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.0");
+                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.1");
                 if (!r.ok) return;
                 const d = await r.json();
                 for (const [id,name] of [
-                    ["deb","dejmon-dock_1.0.0_amd64.deb"],
-                    ["zip","Dejmon-Dock-1.0.0-zdrojove-kody.zip"]
+                    ["deb","dejmon-dock_1.0.1_amd64.deb"],
+                    ["zip","Dejmon-Dock-1.0.1-zdrojove-kody.zip"]
                 ]) {
                     const a = d.assets.find(x => x.name === name);
                     if (a && Number.isSafeInteger(a.download_count))

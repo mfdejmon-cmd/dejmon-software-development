@@ -1,6 +1,6 @@
 # User Guide
 
-Dejmon Dock 1.0.0
+Dejmon Dock 1.0.1
 
 ## Main menu
 

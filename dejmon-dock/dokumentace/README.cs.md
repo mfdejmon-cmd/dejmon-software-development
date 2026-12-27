@@ -1,4 +1,4 @@
-# Dejmon Dock 1.0.0
+# Dejmon Dock 1.0.1
 
 **Dejmon Software Development**
 
@@ -37,7 +37,7 @@ Ostatní distribuce zatím nebyly ověřeny.
 ## Instalace
 
 ```bash
-sudo apt install ./dejmon-dock_1.0.0_amd64.deb
+sudo apt install ./dejmon-dock_1.0.1_amd64.deb
 ```
 
 ## Odinstalace

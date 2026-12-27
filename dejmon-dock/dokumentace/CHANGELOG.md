@@ -1,5 +1,13 @@
 # Dejmon Dock release history
 
+## 1.0.1 — 2026-12-27
+
+- Improved upstream author attribution.
+- Added dated modification notices.
+- Clarified original license information.
+- Included original AUTHORS and COPYRIGHT in the DEB package.
+- No functional or graphical changes.
+
 ## 1.0.0 — 2026-12-24
 
 Initial Dejmon Dock release, based on Plank Reloaded.

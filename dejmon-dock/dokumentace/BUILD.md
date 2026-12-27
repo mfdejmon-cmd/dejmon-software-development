@@ -21,7 +21,7 @@ Run from the root of the source tree:
 
 Output:
 
-    dist/dejmon-dock_1.0.0_amd64.deb
+    dist/dejmon-dock_1.0.1_amd64.deb
 
 Successfully tested on Zorin OS 18.2 on 24 December 2026.
 A clean build environment has not yet been tested.

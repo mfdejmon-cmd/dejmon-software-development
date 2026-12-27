@@ -1,4 +1,5 @@
-# Dejmon Dock 1.0.0
+<!-- Modified for Dejmon Dock by Miroslav Fotyi (Dejmon). Modifications released 2026-12-24; attribution updated 2026-12-27. -->
+# Dejmon Dock 1.0.1
 
 **Dejmon Software Development**
 
@@ -39,7 +40,7 @@ Developed by Miroslav Fotyi – Dejmon, based on Plank Reloaded.
 Download the DEB package and open a terminal in its directory:
 
 ```bash
-sudo apt install ./dejmon-dock_1.0.0_amd64.deb
+sudo apt install ./dejmon-dock_1.0.1_amd64.deb
 ```
 
 Launch Dejmon Dock from the application menu or run:

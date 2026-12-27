@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dejmon Dock 1.0.0</title>
+<title>Dejmon Dock 1.0.1</title>
 <link rel="icon" href="images/dejmon-dock-8.png">
 <style>
 *{box-sizing:border-box}
@@ -122,7 +122,7 @@ footer{text-align:center;border-top:1px solid #30415b;padding:30px;color:#a7b6cb
 <div class="hero-text">
 <div class="eyebrow">LINUX · X11 · OPEN SOURCE</div>
 <h1>Dejmon Dock</h1>
-<div class="gold">VERSION 1.0.0 — 24.12.2026</div>
+<div class="gold">VERSION 1.0.1 — 27.12.2026</div>
 <p data-t="intro"></p>
 <a class="btn" href="#downloads" data-t="get"></a>
 <a class="btn secondary" href="#features" data-t="discover"></a>
@@ -201,14 +201,14 @@ footer{text-align:center;border-top:1px solid #30415b;padding:30px;color:#a7b6cb
 <div class="card">
 <div class="eyebrow">LINUX AMD64</div>
 <h3 data-t="installer"></h3>
-<p>DEB · 1.0.0</p>
-<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.0/dejmon-dock_1.0.0_amd64.deb" data-t="get"></a>
+<p>DEB · 1.0.1</p>
+<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.1/dejmon-dock_1.0.1_amd64.deb" data-t="get"></a>
 </div>
 <div class="card">
 <div class="eyebrow">OPEN SOURCE</div>
 <h3 data-t="source"></h3>
-<p>ZIP · 1.0.0</p>
-<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.0/Dejmon-Dock-1.0.0-zdrojove-kody.zip" data-t="get"></a>
+<p>ZIP · 1.0.1</p>
+<a class="btn" href="https://github.com/mfdejmon-cmd/dejmon-software-development/releases/download/dejmon-dock-v1.0.1/Dejmon-Dock-1.0.1.zip" data-t="get"></a>
 </div>
 </div>
 <p><a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
@@ -236,7 +236,7 @@ footer{text-align:center;border-top:1px solid #30415b;padding:30px;color:#a7b6cb
 
 <section>
 <h2 data-t="install"></h2>
-<code>sudo apt install ./dejmon-dock_1.0.0_amd64.deb</code>
+<code>sudo apt install ./dejmon-dock_1.0.1_amd64.deb</code>
 <p class="muted" data-t="installnote"></p>
 </section>
 
@@ -389,12 +389,12 @@ if (location.protocol === "https:" &&
         } catch(e) {}
         if (document.getElementById("stat-deb")) {
             try {
-                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.0");
+                const r = await fetch("https://api.github.com/repos/mfdejmon-cmd/dejmon-software-development/releases/tags/dejmon-dock-v1.0.1");
                 if (!r.ok) return;
                 const d = await r.json();
                 for (const [id,name] of [
-                    ["deb","dejmon-dock_1.0.0_amd64.deb"],
-                    ["zip","Dejmon-Dock-1.0.0-zdrojove-kody.zip"]
+                    ["deb","dejmon-dock_1.0.1_amd64.deb"],
+                    ["zip","Dejmon-Dock-1.0.1.zip"]
                 ]) {
                     const a = d.assets.find(x => x.name === name);
                     if (a && Number.isSafeInteger(a.download_count))

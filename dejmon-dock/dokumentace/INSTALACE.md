@@ -1,6 +1,6 @@
 # Instalace a odinstalace
 
-Dejmon Dock 1.0.0
+Dejmon Dock 1.0.1
 
 ## Požadavky
 
@@ -22,7 +22,7 @@ echo "$XDG_SESSION_TYPE"
 V adresáři se staženým balíčkem spusťte:
 
 ```bash
-sudo apt install ./dejmon-dock_1.0.0_amd64.deb
+sudo apt install ./dejmon-dock_1.0.1_amd64.deb
 ```
 
 APT zajistí dostupné požadované závislosti.
@@ -42,7 +42,7 @@ dejmon-dock
 Nejprve ukončete běžící lištu.
 
 ```bash
-sudo apt install --reinstall ./dejmon-dock_1.0.0_amd64.deb
+sudo apt install --reinstall ./dejmon-dock_1.0.1_amd64.deb
 ```
 
 ## Odinstalace

@@ -20,6 +20,7 @@ Original authors include:
 
 - Josh Ellithorpe
 - Robert Dyer
+- Daniel Foré
 - Rico Tzschichholz
 - Michal Hruby
 
@@ -31,3 +32,11 @@ remain in effect.
 
 See COPYING, COPYING.LGPL2.1, original source headers,
 upstream Git history and README.upstream.md.
+
+## Additional upstream attribution
+
+- Nokia Corporation
+- Zeeshan Ali (Khattak)
+
+See the original AUTHORS and COPYRIGHT files
+and individual source headers for further attribution.
