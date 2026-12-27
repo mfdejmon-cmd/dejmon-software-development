@@ -221,19 +221,20 @@ jobs:
                   }
               }
 
-              # FAUNA – independent database counter.
-              try:
-                  fauna_data = read(FAUNA)
+              # FAUNA – samostatné GoatCounter měření.
+              fauna_visits = traffic(("/Fauna/",))
+              fauna_deb = traffic(("fauna-download-deb",))
+              fauna_zip = traffic(("fauna-download-zip",))
 
-                  projects["fauna"].update(
-                      visits=count(fauna_data["navstevy"]),
-                      clicks=count(fauna_data["stazeni"])
-                  )
-              except Exception:
-                  projects["fauna"]["trafficError"] = (
-                      "Veřejné počítadlo FAUNA není dostupné jako JSON"
-                  )
-
+              projects["fauna"].update(
+                  visits=15 + fauna_visits,
+                  clicks=2 + fauna_deb + fauna_zip,
+                  downloads={
+                      "deb": fauna_deb,
+                      "zip": fauna_zip
+                  },
+                  scope="GoatCounter FAUNA; historický základ 15 návštěv a 2 kliknutí"
+              )
               # DPC – exact public page path.
               try:
                   projects["dpc"]["visits"] = traffic(("/dpc.html",))
