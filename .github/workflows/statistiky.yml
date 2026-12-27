@@ -1,3 +1,4 @@
+
 name: Aktualizace verejnych statistik
 
 on:
@@ -25,7 +26,7 @@ jobs:
 
           python3 - <<'PYGEN'
           #!/usr/bin/env python3
-          """Public aggregate output only. No token, private visitor detail or IP in JSON."""
+          """Dejmon public statistics generator 1.2.0."""
           import datetime as dt
           import json
           import os
@@ -33,101 +34,241 @@ jobs:
           import urllib.parse
           import urllib.request
           from pathlib import Path
-          
-          START="2026-12-24T00:00:00Z"
-          GOAT="https://dejmon-software-development.goatcounter.com/api/v0"
-          FAUNA="https://dejmon-software.wuaze.com/Fauna/statistiky-v2.php"
-          REPOS={"dcc":"mfdejmon-cmd/dejmon-control-center","dd":"mfdejmon-cmd/dejmon-software-development","fauna":"mfdejmon-cmd/lok-det-linux"}
+
+          START = "2026-12-24T00:00:00Z"
+          GOAT = "https://dejmon-software-development.goatcounter.com/api/v0"
+          FAUNA = "https://dejmon-software.wuaze.com/Fauna/statistiky-v2.php"
+
+          REPOS = {
+              "dcc": "mfdejmon-cmd/dejmon-control-center",
+              "dd": "mfdejmon-cmd/dejmon-software-development",
+              "fauna": "mfdejmon-cmd/lok-det-linux"
+          }
+
           class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args,**kwargs): return None
-          OPENER=urllib.request.build_opener(NoRedirect())
-          def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          OPENER = urllib.request.build_opener(NoRedirect())
+
+          def now():
+              return dt.datetime.now(dt.timezone.utc).isoformat()
+
           def count(n):
-              if type(n) is not int or not 0<=n<=10**12: raise ValueError("count")
+              if type(n) is not int or not 0 <= n <= 10**12:
+                  raise ValueError("Invalid count")
               return n
-          def read(url,token=None):
-              headers={"Accept":"application/json","User-Agent":"Dejmon-public-statistics/1.2.0"}
+
+          def read(url, token=None):
+              headers = {
+                  "Accept": "application/json",
+                  "User-Agent": "Dejmon-public-statistics/1.2.0"
+              }
+
               if token:
-                  if not url.startswith(GOAT+"/"): raise ValueError("origin")
-                  headers.update({"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+                  if not url.startswith(GOAT + "/"):
+                      raise ValueError("Invalid API origin")
+                  headers["Authorization"] = "Bearer " + token
+                  headers["Content-Type"] = "application/json"
+
               for attempt in range(3):
                   try:
-                      with OPENER.open(urllib.request.Request(url,headers=headers),timeout=15) as response:
-                          raw=response.read(5_000_001)
-                          if len(raw)>5_000_000: raise ValueError("size")
+                      with OPENER.open(
+                          urllib.request.Request(url, headers=headers),
+                          timeout=15
+                      ) as response:
+                          raw = response.read(5_000_001)
+                          if len(raw) > 5_000_000:
+                              raise ValueError("Response too large")
                           return json.loads(raw)
                   except Exception:
-                      if attempt==2: raise
-                      time.sleep(2**attempt)
-          def gc(endpoint,params=()):
-              time.sleep(.36)
-              q=urllib.parse.urlencode([("start",START),*params])
-              return read(GOAT+"/stats/"+endpoint+"?"+q,os.environ["GOATCOUNTER_TOKEN"])
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+
+          def gc(endpoint, params=()):
+              time.sleep(0.36)
+              query = urllib.parse.urlencode([
+                  ("start", START), *params
+              ])
+              return read(
+                  GOAT + "/stats/" + endpoint + "?" + query,
+                  os.environ["GOATCOUNTER_TOKEN"]
+              )
+
           def traffic(paths=()):
-              params=[] if not paths else [("path_by_name","true"),*(("include_paths",p) for p in paths)]
-              return count(gc("total",params)["total"])
+              params = []
+              if paths:
+                  params = [
+                      ("path_by_name", "true"),
+                      *(("include_paths", path) for path in paths)
+                  ]
+              return count(gc("total", params)["total"])
+
           def releases(project):
-              base="https://api.github.com/repos/"+REPOS[project]+"/releases"
-              tags=[]; assets={}
-              for page in range(1,21):
-                  data=read(base+"?per_page=100&page="+str(page))
-                  if not isinstance(data,list): raise ValueError("releases")
-                  for r in data:
-                      if r.get("draft"): continue
-                      tag=r["tag_name"]
-                      if not isinstance(tag,str) or not tag or tag in tags: raise ValueError("tag")
-                      if project=="dd" and not tag.lower().startswith("dejmon-dock-v"): continue
+              base = (
+                  "https://api.github.com/repos/"
+                  + REPOS[project] + "/releases"
+              )
+              tags = []
+              assets = {}
+
+              for page in range(1, 21):
+                  data = read(
+                      base + "?per_page=100&page=" + str(page)
+                  )
+
+                  if not isinstance(data, list):
+                      raise ValueError("Invalid releases")
+
+                  for release in data:
+                      if release.get("draft"):
+                          continue
+
+                      tag = release["tag_name"]
+
+                      if not isinstance(tag, str) or not tag:
+                          raise ValueError("Invalid tag")
+
+                      if (
+                          project == "dd"
+                          and not tag.lower().startswith("dejmon-dock-v")
+                      ):
+                          continue
+
+                      if tag in tags:
+                          raise ValueError("Duplicate tag")
+
                       tags.append(tag)
-                      aa=r["assets"]
-                      if len(aa)>=100:
-                          aa=[]
-                          for p in range(1,21):
-                              part=read(base+"/"+str(count(r["id"]))+"/assets?per_page=100&page="+str(p))
-                              aa+=part
-                              if len(part)<100: break
-                          else: raise ValueError("pagination assets")
-                      for a in aa:
-                          kind=a["name"].lower().rsplit(".",1)[-1]
-                          if kind not in ("deb","zip"): continue
-                          aid=str(count(a["id"]))
-                          if aid in assets: raise ValueError("duplicate")
-                          assets[aid]={"version":tag,"kind":kind,"count":count(a["download_count"])}
-                  if len(data)<100: break
-              else: raise ValueError("pagination releases")
-              return {"fetchedAt":now(),"tags":tags,"assets":assets}
+                      release_assets = release["assets"]
+
+                      if len(release_assets) >= 100:
+                          release_assets = []
+
+                          for asset_page in range(1, 21):
+                              part = read(
+                                  base + "/" + str(count(release["id"]))
+                                  + "/assets?per_page=100&page="
+                                  + str(asset_page)
+                              )
+                              release_assets += part
+
+                              if len(part) < 100:
+                                  break
+                          else:
+                              raise ValueError("Asset pagination")
+
+                      for asset in release_assets:
+                          kind = asset["name"].lower().rsplit(".", 1)[-1]
+
+                          if kind not in ("deb", "zip"):
+                              continue
+
+                          asset_id = str(count(asset["id"]))
+
+                          if asset_id in assets:
+                              raise ValueError("Duplicate asset")
+
+                          assets[asset_id] = {
+                              "version": tag,
+                              "kind": kind,
+                              "count": count(asset["download_count"])
+                          }
+
+                  if len(data) < 100:
+                      break
+              else:
+                  raise ValueError("Release pagination")
+
+              return {
+                  "fetchedAt": now(),
+                  "tags": tags,
+                  "assets": assets
+              }
+
           def generate():
-              # Keep the original public fields and exact original DD filter for compatibility.
-              total=traffic()
-              dock=traffic(("/dejmon-software-development/dejmon-dock","/dejmon-software-development/dejmon-dock/index.html"))
-              if dock>total: raise ValueError("dock > total")
-              p={"dsd":{"visits":total,"scope":"Společný GoatCounter od 24.12.2026 UTC (zahrnuje DD)"},
-                 "dcc":{"scope":"Podrobná návštěvnost DCC zůstává soukromá v aplikaci"},
-                 "dd":{"visits":dock,"scope":"Původní veřejný filtr DD od 24.12.2026 UTC"},
-                 "fauna":{"visits":None,"clicks":None,"scope":"Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení"},
-                 "dpc":{"visits":None,"scope":"Samostatný DPC; zatím není ověřeno měření"}}
+              total = traffic()
+
+              dock = traffic((
+                  "/dejmon-software-development/dejmon-dock",
+                  "/dejmon-software-development/dejmon-dock/index.html"
+              ))
+
+              if dock > total:
+                  raise ValueError("Dock visits exceed total")
+
+              projects = {
+                  "dsd": {
+                      "visits": total,
+                      "scope": "Společný GoatCounter od 24.12.2026 UTC (zahrnuje DD)"
+                  },
+                  "dcc": {
+                      "scope": "Podrobná návštěvnost DCC zůstává soukromá v aplikaci"
+                  },
+                  "dd": {
+                      "visits": dock,
+                      "scope": "Původní veřejný filtr DD od 24.12.2026 UTC"
+                  },
+                  "fauna": {
+                      "visits": None,
+                      "clicks": None,
+                      "scope": "Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení"
+                  },
+                  "dpc": {
+                      "visits": None,
+                      "scope": "GoatCounter DPC – /dpc.html od 24.12.2026 UTC"
+                  }
+              }
+
+              # FAUNA – independent database counter.
               try:
-                  # GET only. Never count an administrative read as a visit.
-                  f=read(FAUNA)
-                  p["fauna"].update(visits=count(f["navstevy"]),clicks=count(f["stazeni"]))
+                  fauna_data = read(FAUNA)
+
+                  projects["fauna"].update(
+                      visits=count(fauna_data["navstevy"]),
+                      clicks=count(fauna_data["stazeni"])
+                  )
               except Exception:
-                  p["fauna"]["trafficError"]="Veřejné počítadlo FAUNA není dostupné jako JSON"
+                  projects["fauna"]["trafficError"] = (
+                      "Veřejné počítadlo FAUNA není dostupné jako JSON"
+                  )
+
+              # DPC – exact public page path.
               try:
-                  hits=gc("hits",[("limit","100")])["hits"]
-                  # Exact aliases only, and only if actually seen: unknown != zero.
-                  allowed={"/dpc.html","/dejmon-software-development/dpc.html"}
-                  paths=sorted({x["path"] for x in hits if not x.get("event") and x.get("path") in allowed})
-                  if paths:
-                      p["dpc"].update(visits=traffic(paths),scope="GoatCounter DPC od 24.12.2026 UTC")
-                  else: p["dpc"]["trafficError"]="Cesta DPC dosud nebyla mezi ověřenými záznamy"
+                  projects["dpc"]["visits"] = traffic(("/dpc.html",))
               except Exception:
-                  p["dpc"]["trafficError"]="GoatCounter DPC nedostupný"
+                  projects["dpc"]["trafficError"] = (
+                      "GoatCounter DPC nedostupný"
+                  )
+
+              # GitHub release downloads.
               for project in REPOS:
-                  try: p[project]["downloads"]=releases(project)
-                  except Exception: p[project]["downloadError"]="GitHub Releases nedostupné"
-              return {"schemaVersion":2,"generatedAt":now(),"total":total,"dock":dock,"projects":p}
-          if __name__=="__main__":
-              result=generate()
-              Path("statistiky.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+                  try:
+                      projects[project]["downloads"] = releases(project)
+                  except Exception:
+                      projects[project]["downloadError"] = (
+                          "GitHub Releases nedostupné"
+                      )
+
+              return {
+                  "schemaVersion": 2,
+                  "generatedAt": now(),
+                  "total": total,
+                  "dock": dock,
+                  "projects": projects
+              }
+
+          if __name__ == "__main__":
+              result = generate()
+
+              Path("statistiky.json").write_text(
+                  json.dumps(
+                      result,
+                      ensure_ascii=False,
+                      indent=2
+                  ) + "\n",
+                  encoding="utf-8"
+              )
           PYGEN
 
           git init -b statistiky
