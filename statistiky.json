@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T20:25:14.768011+00:00",
+  "generatedAt": "2026-12-27T20:27:05.313609+00:00",
   "total": 12,
   "dock": 2,
   "projects": {
@@ -10,70 +10,19 @@
     },
     "dcc": {
       "scope": "Podrobná návštěvnost DCC zůstává soukromá v aplikaci",
-      "downloads": {
-        "fetchedAt": "2026-12-27T20:25:14.462392+00:00",
-        "tags": [
-          "v1.0.6"
-        ],
-        "assets": {
-          "916486546": {
-            "version": "v1.0.6",
-            "kind": "zip",
-            "count": 3
-          },
-          "916482150": {
-            "version": "v1.0.6",
-            "kind": "deb",
-            "count": 2
-          }
-        }
-      }
+      "downloadError": "GitHub Releases nedostupné"
     },
     "dd": {
       "visits": 2,
       "scope": "Původní veřejný filtr DD od 24.12.2026 UTC",
-      "downloads": {
-        "fetchedAt": "2026-12-27T20:25:14.620936+00:00",
-        "tags": [
-          "dejmon-dock-v1.0.1"
-        ],
-        "assets": {
-          "951942618": {
-            "version": "dejmon-dock-v1.0.1",
-            "kind": "zip",
-            "count": 3
-          },
-          "951942628": {
-            "version": "dejmon-dock-v1.0.1",
-            "kind": "deb",
-            "count": 4
-          }
-        }
-      }
+      "downloadError": "GitHub Releases nedostupné"
     },
     "fauna": {
       "visits": null,
       "clicks": null,
       "scope": "Vlastní počítadlo FAUNA; kliknutí nejsou dokončená stažení",
       "trafficError": "Veřejné počítadlo FAUNA není dostupné jako JSON",
-      "downloads": {
-        "fetchedAt": "2026-12-27T20:25:14.767991+00:00",
-        "tags": [
-          "v0.5"
-        ],
-        "assets": {
-          "945191782": {
-            "version": "v0.5",
-            "kind": "zip",
-            "count": 2
-          },
-          "945188785": {
-            "version": "v0.5",
-            "kind": "deb",
-            "count": 3
-          }
-        }
-      }
+      "downloadError": "GitHub Releases nedostupné"
     },
     "dpc": {
       "visits": 0,
