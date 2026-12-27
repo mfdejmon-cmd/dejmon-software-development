@@ -204,6 +204,34 @@ footer {
   background: #d6b66e;
   color: #101827;
 }
+
+.projects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+.project h3 { font-size: 21px; }
+.project p { flex: 1; font-size: 15px; }
+.app-image { width: 64px; height: 64px; }
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.project:focus-within { border-color: var(--gold); }
+@media (max-width: 900px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .projects { grid-template-columns: 1fr; }
+}
+
 </style>
 <link rel="icon" href="images/dejmon-logo.svg" type="image/svg+xml">\n</head>
 <body>
@@ -257,7 +285,7 @@ footer {
     <article class="project">
       <div class="project-top">
         <img class="app-image" src="images/dcc-icon.webp" alt="DCC">
-        <span class="version">1.0.6</span>
+        <span class="version">1.0.7</span>
       </div>
       <h3>Dejmon Control Center</h3>
       <p data-en="Hardware monitoring, system diagnostics, temperatures, fans, battery and SMART information for Linux." data-de="Hardwareüberwachung, Systemdiagnose, Temperaturen, Lüfter, Akku und SMART-Informationen für Linux.">
@@ -285,6 +313,19 @@ footer {
         Založeno na Plank Reloaded.
       </p>
       <a class="project-link" href="dejmon-dock/index.html" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
+    </article>
+
+
+    <article class="project">
+      <div class="project-top">
+        <img class="app-image" src="images/fauna-icon.png" alt="FAUNA">
+        <span class="version">0.5</span>
+      </div>
+      <h3>FAUNA</h3>
+      <p data-en="Creation and printing of locality and identification labels for entomological collections." data-de="Erstellung und Druck von Fundort- und Bestimmungsetiketten für entomologische Sammlungen.">
+        Tvorba a tisk lokalizačních a determinačních štítků pro entomologické sbírky.
+      </p>
+      <a class="project-link" href="https://dejmon-software.wuaze.com/Fauna/" data-en="Visit project website →" data-de="Zur Projektwebseite →">Přejít na stránky projektu →</a>
     </article>
 
   </div>
