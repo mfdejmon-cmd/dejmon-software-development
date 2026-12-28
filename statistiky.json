@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T16:27:59.306110+00:00",
+  "generatedAt": "2026-12-28T17:24:36.775961+00:00",
   "total": 14,
   "dock": 2,
   "projects": {
@@ -16,7 +16,7 @@
       "visits": 36,
       "scope": "Vlastní veřejné počítadlo DCC; detail zůstává soukromý",
       "downloads": {
-        "fetchedAt": "2026-12-28T16:27:58.522014+00:00",
+        "fetchedAt": "2026-12-28T17:24:36.254705+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -24,12 +24,12 @@
           "916486546": {
             "version": "v1.0.6",
             "kind": "zip",
-            "count": 3
+            "count": 4
           },
           "916482150": {
             "version": "v1.0.6",
             "kind": "deb",
-            "count": 3
+            "count": 5
           }
         }
       },
@@ -41,7 +41,7 @@
       "observed": true,
       "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC",
       "downloads": {
-        "fetchedAt": "2026-12-28T16:27:58.937070+00:00",
+        "fetchedAt": "2026-12-28T17:24:36.517182+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -49,12 +49,12 @@
           "951942618": {
             "version": "dejmon-dock-v1.0.1",
             "kind": "zip",
-            "count": 3
+            "count": 4
           },
           "951942628": {
             "version": "dejmon-dock-v1.0.1",
             "kind": "deb",
-            "count": 5
+            "count": 6
           }
         }
       }
@@ -67,7 +67,7 @@
       "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC; historický základ FAUNA 15 návštěv a 2 kliknutí",
       "clicks": 2,
       "downloads": {
-        "fetchedAt": "2026-12-28T16:27:59.306080+00:00",
+        "fetchedAt": "2026-12-28T17:24:36.775939+00:00",
         "tags": [
           "v0.5"
         ],
@@ -75,12 +75,12 @@
           "945191782": {
             "version": "v0.5",
             "kind": "zip",
-            "count": 2
+            "count": 3
           },
           "945188785": {
             "version": "v0.5",
             "kind": "deb",
-            "count": 4
+            "count": 5
           }
         }
       }
