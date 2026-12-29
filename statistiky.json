@@ -1,22 +1,21 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T22:57:00.486983+00:00",
+  "generatedAt": "2026-12-29T23:39:35.587096+00:00",
   "total": 14,
   "dock": 2,
   "projects": {
     "dsd": {
       "name": "Dejmon Software Development",
       "visits": 14,
-      "observed": true,
-      "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC",
+      "trafficError": "Poslední údaj; GoatCounter nedostupný",
       "siteVisits": 12
     },
     "dcc": {
       "name": "Dejmon Control Center",
       "visits": 36,
-      "scope": "Vlastní veřejné počítadlo DCC; detail zůstává soukromý",
+      "trafficError": "Poslední údaj; zdroj nedostupný",
       "downloads": {
-        "fetchedAt": "2026-12-29T22:56:59.910336+00:00",
+        "fetchedAt": "2026-12-29T23:39:35.143774+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -38,10 +37,9 @@
     "dd": {
       "name": "Dejmon Dock",
       "visits": 2,
-      "observed": true,
-      "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC",
+      "trafficError": "Poslední údaj; GoatCounter nedostupný",
       "downloads": {
-        "fetchedAt": "2026-12-29T22:57:00.209411+00:00",
+        "fetchedAt": "2026-12-29T23:39:35.356330+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -62,12 +60,10 @@
     "fauna": {
       "name": "FAUNA / LOK-DET Linux",
       "visits": 15,
-      "observed": false,
-      "trafficError": "Zatím žádný ověřený záznam této cesty",
-      "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC; historický základ FAUNA 15 návštěv a 2 kliknutí",
       "clicks": 2,
+      "trafficError": "Poslední údaj; GoatCounter nedostupný",
       "downloads": {
-        "fetchedAt": "2026-12-29T22:57:00.486947+00:00",
+        "fetchedAt": "2026-12-29T23:39:35.587065+00:00",
         "tags": [
           "v0.5"
         ],
@@ -88,9 +84,7 @@
     "dpc": {
       "name": "Dejmon Printer Control",
       "visits": 0,
-      "observed": false,
-      "trafficError": "Zatím žádný ověřený záznam této cesty",
-      "scope": "Samostatné cesty GoatCounter; od 24.12.2026 UTC"
+      "trafficError": "Poslední údaj; GoatCounter nedostupný"
     }
   }
 }
