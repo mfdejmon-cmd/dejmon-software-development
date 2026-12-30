@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T00:21:46.757369+00:00",
+  "generatedAt": "2026-12-30T01:33:49.538064+00:00",
   "total": 14,
   "dock": 2,
   "projects": {
@@ -13,9 +13,9 @@
     "dcc": {
       "name": "Dejmon Control Center",
       "visits": 36,
-      "trafficError": "Poslední údaj; zdroj nedostupný",
+      "scope": "Vlastní veřejné počítadlo DCC; detail zůstává soukromý",
       "downloads": {
-        "fetchedAt": "2026-12-30T00:21:46.329315+00:00",
+        "fetchedAt": "2026-12-30T01:33:48.745919+00:00",
         "tags": [
           "v1.0.6"
         ],
@@ -39,7 +39,7 @@
       "visits": 2,
       "trafficError": "Poslední údaj; GoatCounter nedostupný",
       "downloads": {
-        "fetchedAt": "2026-12-30T00:21:46.539702+00:00",
+        "fetchedAt": "2026-12-30T01:33:49.157208+00:00",
         "tags": [
           "dejmon-dock-v1.0.1"
         ],
@@ -63,7 +63,7 @@
       "clicks": 2,
       "trafficError": "Poslední údaj; GoatCounter nedostupný",
       "downloads": {
-        "fetchedAt": "2026-12-30T00:21:46.757340+00:00",
+        "fetchedAt": "2026-12-30T01:33:49.538036+00:00",
         "tags": [
           "v0.5"
         ],
